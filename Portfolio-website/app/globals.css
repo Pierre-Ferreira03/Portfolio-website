@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* ─── Design tokens ────────────────────────────────── */
+:root {
+  --bg:           #F8F7F4;
+  --bg-alt:       #F0EEE9;
+  --fg:           #0A0A0A;
+  --fg-secondary: #4A4A4A;
+  --fg-muted:     #8A8A8A;
+  --accent-blue:  #2563EB;
+  --border:       #E5E2DB;
+  --card-bg:      #FFFFFF;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-inter:   'Inter', system-ui, sans-serif;
+}
+
+.dark {
+  --bg:           #0A0A0B;
+  --bg-alt:       #111113;
+  --fg:           #F5F4F0;
+  --fg-secondary: #A8A8A8;
+  --fg-muted:     #5A5A5A;
+  --accent-blue:  #3B82F6;
+  --border:       #1E1E20;
+  --card-bg:      #111113;
+}
+
+/* ─── Reset ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  line-height: 1.6;
+}
+
+/* ─── Typography ─────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* ─── Selection ──────────────────────────────────────── */
+::selection { background: var(--accent-blue); color: #fff; }
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--fg-muted); }
+
+/* ─── Links & buttons ────────────────────────────────── */
+a, button { transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease; }
+button { cursor: pointer; }
+
+/* ─── Font display class ─────────────────────────────── */
+.font-display { font-family: var(--font-display) !important; }
+
+/* ─── Reading progress bar ───────────────────────────── */
+#reading-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: 100;
+  background: var(--accent-blue);
+  transform-origin: left;
+}
